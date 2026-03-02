@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRASH22 | Best Betting Site</title>
+    <style>
+        /* --- PROFESSIONAL THEME VARIABLES --- */
+        :root {
+            --primary: #34c759; /* Betika Green */
+            --bg-body: #0b0e11;
+            --bg-card: #1c2127;
+            --bg-nav: #161a1e;
+            --text-main: #ffffff;
+            --text-muted: #9ba3af;
+            --border: #2d333b;
+            --accent-yellow: #facc15;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); overflow-x: hidden; }
+
+        /* --- DESKTOP NAVBAR --- */
+        .navbar {
+            background: var(--bg-nav); padding: 0 20px; height: 60px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { color: var(--primary); font-weight: 900; font-size: 22px; letter-spacing: -1px; text-decoration: none; }
+        .nav-auth .btn { padding: 8px 16px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; font-size: 14px; }
+        .btn-login { background: transparent; color: white; margin-right: 10px; }
+        .btn-join { background: var(--primary); color: #000; }
+
+        /* --- MAIN LAYOUT --- */
+        .app-container {
+            display: grid; grid-template-columns: 220px 1fr 320px;
+            gap: 15px; padding: 15px; max-width: 1400px; margin: auto; min-height: 100vh;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar { background: var(--bg-card); border-radius: 12px; padding: 15px; height: fit-content; }
+        .sidebar h4 { color: var(--primary); font-size: 12px; text-transform: uppercase; margin-bottom: 15px; opacity: 0.8; }
+        .sidebar ul { list-style: none; }
+        .sidebar li { 
+            padding: 12px 10px; border-radius: 8px; cursor: pointer; transition: 0.2s; 
+            display: flex; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 5px;
+        }
+        .sidebar li:hover { background: #2d333b; color: var(--primary); }
+
+        /* --- MAIN CONTENT (MATCHES) --- */
+        .main-feed h2 { font-size: 18px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .match-card {
+            background: var(--bg-card); border-radius: 12px; padding: 16px; margin-bottom: 12px;
+            border: 1px solid var(--border); transition: 0.3s;
+        }
+        .match-card:hover { border-color: #444; }
+        .m-header { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-bottom: 12px; }
+        .m-teams { font-weight: 700; font-size: 15px; margin-bottom: 15px; }
+        
+        .odds-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .odd-box {
+            background: #2d333b; border: 1px solid transparent; padding: 10px;
+            border-radius: 8px; cursor: pointer; text-align: center; transition: 0.2s;
+        }
+        .odd-box:hover { border-color: var(--primary); }
+        .odd-box span { display: block; font-size: 10px; color: var(--text-muted); margin-bottom: 4px; }
+        .odd-box b { color: var(--primary); font-size: 15px; }
+        .odd-box.selected { background: var(--primary); border-color: var(--primary); }
+        .odd-box.selected b, .odd-box.selected span { color: #000; }
+
+        /* --- BET SLIP --- */
+        .betslip { background: var(--bg-card); border-radius: 12px; padding: 20px; height: fit-content; position: sticky; top: 75px; }
+        .slip-title { font-weight: 800; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 15px; font-size: 14px; }
+        .selection-card { background: #0b0e11; padding: 12px; border-radius: 8px; margin-bottom: 10px; position: relative; border-left: 3px solid var(--primary); }
+        .remove-btn { position: absolute; right: 10px; top: 10px; cursor: pointer; color: #ff4d4d; font-size: 18px; }
+        
+        .stake-input {
+            width: 100%; padding: 14px; background: #000; border: 1px solid var(--border);
+            color: white; border-radius: 8px; margin: 15px 0; font-size: 16px; outline: none;
+        }
+        .stake-input:focus { border-color: var(--primary); }
+        .row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
+        .win-amt { color: var(--primary); font-weight: 800; font-size: 20px; }
+        .btn-place { width: 100%; padding: 16px; background: var(--primary); border: none; border-radius: 8px; font-weight: 800; cursor: pointer; }
+
+        /* --- MOBILE BOTTOM NAV --- */
+        .mobile-nav {
+            display: none; position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--bg-nav); height: 65px; border-top: 1px solid var(--border);
+            justify-content: space-around; align-items: center; z-index: 2000;
+        }
+        .m-nav-item { text-align: center; color: var(--text-muted); font-size: 11px; cursor: pointer; text-decoration: none; }
+        .m-nav-item i { display: block; font-size: 20px; margin-bottom: 4px; }
+        .m-nav-item.active { color: var(--primary); }
+        .badge { background: var(--primary); color: #000; padding: 2px 6px; border-radius: 10px; font-weight: 900; font-size: 10px; }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 1024px) {
+            .app-container { grid-template-columns: 1fr; }
+            .sidebar, .betslip { display: none; }
+            .mobile-nav { display: flex; }
+            .app-container { padding-bottom: 80px; }
+        }
+    </style>
+    <!-- Simple Icon Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo">CRASH22</a>
+        <div class="nav-auth">
+            <button class="btn btn-login">Login</button>
+            <button class="btn btn-join">Join Now</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- Desktop Sidebar -->
+        <aside class="sidebar">
+            <h4>A-Z Sports</h4>
+            <ul>
+                <li><i class="fas fa-futbol"></i> Football</li>
+                <li><i class="fas fa-basketball-ball"></i> Basketball</li>
+                <li><i class="fas fa-table-tennis"></i> Tennis</li>
+                <li><i class="fas fa-gamepad"></i> Esports</li>
+                <li><i class="fas fa-bolt"></i> Virtuals</li>
+            </ul>
+        </aside>
+
+        <!-- Main Betting Area -->
+        <main class="main-feed">
+            <h2><i class="fas fa-fire" style="color:var(--accent-yellow)"></i> Trending Matches</h2>
+            
+            <div id="match-list">
+                <!-- Match 1 -->
+                <div class="match-card">
+                    <div class="m-header"><span>Premier League</span><span>20:00 Today</span></div>
+                    <div class="m-teams">Arsenal vs Man City</div>
+                    <div class="odds-row">
+                        <div class="odd-box" onclick="handlePick(this, 'Arsenal vs Man City', 'Arsenal', 2.45, 'm1')">
+                            <span>Home</span><b>2.45</b>
+                        </div>
+                        <div class="odd-box" onclick="handlePick(this, 'Arsenal vs Man City', 'Draw', 3.50, 'm1')">
+                            <span>Draw</span><b>3.50</b>
+                        </div>
+                        <div class="odd-box" onclick="handlePick(this, 'Arsenal vs Man City', 'Man City', 2.10, 'm1')">
+                            <span>Away</span><b>2.10</b>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match 2 -->
+                <div class="match-card">
+                    <div class="m-header"><span>Champions League</span><span>22:00 Today</span></div>
+                    <div class="m-teams">FC Bayern vs Real Madrid</div>
+                    <div class="odds-row">
+                        <div class="odd-box" onclick="handlePick(this, 'FC Bayern vs Real Madrid', 'FC Bayern', 1.85, 'm2')">
+                            <span>Home</span><b>1.85</b>
+                        </div>
+                        <div class="odd-box" onclick="handlePick(this, 'FC Bayern vs Real Madrid', 'Draw', 3.90, 'm2')">
+                            <span>Draw</span><b>3.90</b>
+                        </div>
+                        <div class="odd-box" onclick="handlePick(this, 'FC Bayern vs Real Madrid', 'Real Madrid', 3.40, 'm2')">
+                            <span>Away</span><b>3.40</b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Desktop Bet Slip -->
+        <aside class="betslip" id="desktop-slip">
+            <div class="slip-title">BET SLIP</div>
+            <div id="slip-content">
+                <p style="text-align:center; color:var(--text-muted); padding: 40px 0;">No selections added</p>
+            </div>
+            <div id="slip-footer" style="display:none">
+                <input type="number" class="stake-input" id="stake" placeholder="Enter Stake..." oninput="calculatePayout()">
+                <div class="row"><span>Total Odds</span><b id="total-odds">1.00</b></div>
+                <div class="row"><span>Possible Win</span><b class="win-amt">KES <span id="payout">0.00</span></b></div>
+                <button class="btn-place" onclick="placeBet()">PLACE BET</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <a href="#" class="m-nav-item active"><i class="fas fa-home"></i>Home</a>
+        <a href="#" class="m-nav-item"><i class="fas fa-list"></i>Sports</a>
+        <a href="javascript:void(0)" class="m-nav-item" onclick="toggleMobileSlip()">
+            <i class="fas fa-receipt"></i>Slip <span class="badge" id="slip-count">0</span>
+        </a>
+        <a href="#" class="m-nav-item"><i class="fas fa-user"></i>Profile</a>
+    </nav>
+
+    <!-- JS LOGIC -->
+    <script>
+        let mySlip = [];
+
+        function handlePick(element, teams, pick, price, id) {
+            // Remove previous pick for same match
+            mySlip = mySlip.filter(item => item.id !== id);
+            
+            // Toggle Visual Selection
+            const siblingOdds = element.parentElement.querySelectorAll('.odd-box');
+            siblingOdds.forEach(box => box.classList.remove('selected'));
+            element.classList.add('selected');
+
+            // Add new selection
+            mySlip.push({ teams, pick, price, id });
+            updateUI();
+        }
+
+        function removeSelection(id) {
+            mySlip = mySlip.filter(item => item.id !== id);
+            // Remove highlighting from match buttons
+            updateUI();
+        }
+
+        function updateUI() {
+            const content = document.getElementById('slip-content');
+            const footer = document.getElementById('slip-footer');
+            const badge = document.getElementById('slip-count');
+
+            badge.innerText = mySlip.length;
+
+            if (mySlip.length === 0) {
+                content.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding: 40px 0;">No selections added</p>`;
+                footer.style.display = 'none';
+                return;
+            }
+
+            footer.style.display = 'block';
+            content.innerHTML = mySlip.map(item => `
+                <div class="selection-card">
+                    <span class="remove-btn" onclick="removeSelection('${item.id}')">&times;</span>
+                    <div style="font-weight:bold; color:var(--primary)">${item.pick} @ ${item.price}</div>
+                    <div style="font-size:12px; margin-top:4px; color:var(--text-muted)">${item.teams}</div>
+                </div>
+            `).join('');
+
+            calculatePayout();
+        }
+
+        function calculatePayout() {
+            const odds = mySlip.reduce((acc, curr) => acc * curr.price, 1);
+            const stake = document.getElementById('stake').value || 0;
+            
+            document.getElementById('total-odds').innerText = odds.toFixed(2);
+            document.getElementById('payout').innerText = (odds * stake).toLocaleString(undefined, {minimumFractionDigits: 2});
+        }
+
+        function placeBet() {
+            const stake = document.getElementById('stake').value;
+            if(!stake || stake < 10) return alert("Minimum stake is KES 10");
+            alert(`Sending KES ${stake} STK Push to your phone...`);
+        }
+
+        function toggleMobileSlip() {
+            // For now, simple scroll to bottom or show alert. 
+            // On a real mobile app, this would open an overlay.
+            alert("Bet Slip: " + mySlip.length + " matches selected. Switch to Desktop or scroll down to view.");
+        }
+    </script>
+</body>
+</html>
